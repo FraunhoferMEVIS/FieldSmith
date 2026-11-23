@@ -1,10 +1,30 @@
 [project]
 name = "fieldsmith"
+version = "0.1.5"
+authors = [
+    {name = "Kostiantyn Lavronenko"},
+    {name = "Marian Frei"}
+]
+keywords = [
+    "MRI",
+    "low-field MRI",
+    "permanent magnets",
+    "magnetic field",
+    "magnet optimization",
+    "differentiable optimization",
+    "PyTorch",
+]
+license = "LicenseRef-Fraunhofer-Scientific-NonCommercial-Research-Purposes"
 license-files = ["LICENSE"]
-version = "0.1.4"
 description = "Fast dipole-field based magnet optimization utilities."
 readme = "README_PYPI.md"
 requires-python = ">=3.11"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+]
 dependencies = [
     "manifold3d>=3.4",
     "matplotlib",
@@ -18,6 +38,13 @@ dependencies = [
     "wandb",
 ]
 
+[project.urls]
+Homepage = "https://github.com/FraunhoferMEVIS/FieldSmith"
+Repository = "https://github.com/FraunhoferMEVIS/FieldSmith"
+"Package on PyPI" = "https://pypi.org/project/fieldsmith/"
+Documentation = "https://github.com/FraunhoferMEVIS/FieldSmith/tree/main/docs"
+Issues = "https://github.com/FraunhoferMEVIS/FieldSmith/issues"
+
 [project.optional-dependencies]
 cpu = [
     "torch==2.11.0",
@@ -25,12 +52,6 @@ cpu = [
 cu128 = [
     "torch==2.11.0",
 ]
-
-[project.urls]
-Homepage = "https://github.com/FraunhoferMEVIS/FieldSmith"
-Repository = "https://github.com/FraunhoferMEVIS/FieldSmith"
-"Package on PyPI" = "https://pypi.org/project/fieldsmith/"
-Issues = "https://github.com/FraunhoferMEVIS/FieldSmith/issues"
 
 [tool.uv]
 conflicts = [
@@ -57,7 +78,7 @@ url = "https://download.pytorch.org/whl/cu128"
 explicit = true
 
 [build-system]
-requires = ["setuptools>=69"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [dependency-groups]
