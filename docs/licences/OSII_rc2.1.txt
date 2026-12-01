@@ -1,5 +1,5 @@
 This License is only used for the data of the ring positions of ROMA Arrangements in data/osii_rc2.1.
-The ring positions are used for the benchmarking of the ROMA Arrangement only in the script: scripts/paper/run_fast_roma_optimisation.py
+The script scripts/build_roma_inputs.py uses the ring positions to build the inputs for the ROMA benchmarks.
 
 CERN Open Hardware Licence Version 2 - Weakly Reciprocal
 

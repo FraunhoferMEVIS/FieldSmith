@@ -11,7 +11,6 @@ REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 PAPER_SCRIPTS = (
     Path("run_fast_halbach_ring_optimisation.py"),
     Path("run_small_halbach_optimisation.py"),
-    Path("run_fast_roma_optimisation.py"),
     Path("lumc") / "homogeneityOptimization.py",
     Path("lumc") / "run_lumc_radius_differential_evolution.py",
     Path("lumc") / "run_lumc_radius_optimisation.py",
@@ -49,11 +48,6 @@ def test_paper_script_resolves_repository_paths(
     script = REPOSITORY_ROOT / "scripts" / "paper" / relative_path
     monkeypatch.chdir(tmp_path)
     monkeypatch.syspath_prepend(str(script.parent))
-    namespace = runpy.run_path(str(script))
+    runpy.run_path(str(script))
 
     assert Path(sys.path[0]) == REPOSITORY_ROOT / "src"
-    if relative_path.name == "run_fast_roma_optimisation.py":
-        monkeypatch.setattr(sys, "argv", [str(script)])
-        args = namespace["parse_args"]()
-        assert args.ring_directory == REPOSITORY_ROOT / "data" / "osii_rc2.1"
-        assert args.ring_directory.is_dir()

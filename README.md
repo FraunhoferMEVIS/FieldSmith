@@ -69,7 +69,7 @@ runtime requirements from a clone, run `uv sync --locked --no-dev --extra cpu`.
 | Generic Halbach system example | `scripts/example_system_optimization.py` |
 | Single Halbach ring angle optimization | `scripts/paper/run_fast_halbach_ring_optimisation.py` |
 | Three-stage small Halbach system optimization | `scripts/paper/run_small_halbach_optimisation.py` |
-| ROMA multi-ring system angle optimization | `scripts/paper/run_fast_roma_optimisation.py` |
+| ROMA multi-ring system optimization | [From a least-squares seed](scripts/paper/roma_from_lsq_seed.sh) or [refine at the published seats](scripts/paper/roma_refined_at_seats.sh) |
 | Open-cap/dome system optimization | `scripts/run_dome_optimisation.py` |
 | Printable plates, lids and rails | `scripts/export_plates.py` |
 | Manufacturing Monte Carlo | `scripts/run_monte_carlo_evaluation.py` |
