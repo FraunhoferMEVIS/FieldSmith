@@ -42,6 +42,15 @@ uv run --locked --group dev --extra cpu pytest tests -m unit --cov=fieldsmith --
 
 The HTML report is written to `htmlcov/`.
 
+## GitHub Actions
+
+The [Tests workflow](../.github/workflows/tests.yml) runs on pushes and pull
+requests using Python 3.12 and the locked CPU environment. Numerical validation
+runs only after unit tests pass. On the workflow run page, download
+`unit-test-reports` for the unit JUnit XML and the XML and HTML coverage reports,
+or `validation-test-report` for the validation JUnit XML. Reports produced by
+failing test runs are uploaded too.
+
 ## Test suites
 
 Tests below `tests/validation/` are automatically marked `validation`; all other

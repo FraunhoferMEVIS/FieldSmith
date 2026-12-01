@@ -1,0 +1,65 @@
+name: Tests
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+env:
+  UV_LINK_MODE: copy
+  CUDA_VISIBLE_DEVICES: ""
+  MPLBACKEND: Agg
+
+jobs:
+  unit_tests:
+    name: Unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+          enable-cache: true
+          cache-dependency-glob: |
+            pyproject.toml
+            uv.lock
+      - run: uv sync --locked --group dev --extra cpu
+      - name: Run unit tests with coverage
+        run: >-
+          uv run --locked --group dev --extra cpu pytest tests -m unit
+          --junitxml=unit-test-report.xml --cov=fieldsmith
+          --cov-report=term --cov-report=xml --cov-report=html
+      - name: Upload unit test and coverage reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unit-test-reports
+          path: |
+            unit-test-report.xml
+            coverage.xml
+            htmlcov/
+
+  validation_tests:
+    name: Numerical validation tests
+    needs: unit_tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+          enable-cache: true
+          cache-dependency-glob: |
+            pyproject.toml
+            uv.lock
+      - run: uv sync --locked --group dev --extra cpu
+      - name: Run validation tests
+        run: >-
+          uv run --locked --group dev --extra cpu pytest tests -m validation
+          --junitxml=validation-test-report.xml
+      - name: Upload validation test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: validation-test-report
+          path: validation-test-report.xml
